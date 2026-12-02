@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitTrack - Academic Project Presentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #080c14;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background-color: #080c14 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .slide {
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+    }
+
+    .slide {
+      width: 16in;
+      height: 9in;
+      padding: 0.7in 0.9in;
+      position: relative;
+      background: radial-gradient(circle at 85% 15%, rgba(204, 255, 0, 0.08) 0%, rgba(11, 15, 25, 0) 50%),
+                  radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.06) 0%, rgba(11, 15, 25, 0) 50%),
+                  #0b0f19;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.25in;
+      margin-bottom: 0.3in;
+    }
+
+    .slide-tag {
+      font-size: 0.2in;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ccff00;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.1in;
+    }
+
+    .slide-tag::before {
+      content: '';
+      display: inline-block;
+      width: 0.12in;
+      height: 0.12in;
+      background-color: #ccff00;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ccff00;
+    }
+
+    .slide-title {
+      font-size: 0.48in;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -1px;
+      margin-top: 0.05in;
+    }
+
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.28in;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      gap: 0.4in;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.2in;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.18in;
+      color: #64748b;
+    }
+
+    .brand-accent {
+      color: #ccff00;
+      font-weight: 700;
+    }
+
+    .card {
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.3in;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.accent-border {
+      border-color: rgba(204, 255, 0, 0.3);
+      background: rgba(204, 255, 0, 0.03);
+    }
+
+    .card.blue-border {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.03);
+    }
+
+    .card-title {
+      font-size: 0.26in;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.18in;
+      display: flex;
+      align-items: center;
+      gap: 0.12in;
+    }
+
+    ul.feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14in;
+    }
+
+    ul.feature-list li {
+      font-size: 0.21in;
+      color: #cbd5e1;
+      position: relative;
+      padding-left: 0.32in;
+    }
+
+    ul.feature-list li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: #ccff00;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.06in 0.14in;
+      border-radius: 6px;
+      font-size: 0.16in;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-neon {
+      background: rgba(204, 255, 0, 0.15);
+      color: #ccff00;
+      border: 1px solid rgba(204, 255, 0, 0.3);
+    }
+
+    .badge-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.19in;
+    }
+
+    table.data-table th {
+      background: #141b2d;
+      color: #ccff00;
+      padding: 0.14in 0.18in;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #334155;
+    }
+
+    table.data-table td {
+      padding: 0.14in 0.18in;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .code-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: #070a10;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 0.2in;
+      font-size: 0.18in;
+      color: #38bdf8;
+      line-height: 1.4;
+    }
+
+    /* Title Slide Specifics */
+    .title-slide {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.2in;
+    }
+
+    .title-logo {
+      font-size: 1.1in;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 0.1in;
+    }
+
+    .title-logo span {
+      color: #ccff00;
+      text-shadow: 0 0 30px rgba(204, 255, 0, 0.4);
+    }
+
+    .title-sub {
+      font-size: 0.36in;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 0.15in;
+    }
+
+    .title-desc {
+      font-size: 0.24in;
+      color: #64748b;
+      max-width: 9in;
+      margin-bottom: 0.5in;
+    }
+
+    .team-box {
+      background: rgba(18, 24, 38, 0.95);
+      border: 1px solid rgba(204, 255, 0, 0.3);
+      border-radius: 16px;
+      padding: 0.35in 0.6in;
+      display: flex;
+      gap: 0.6in;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .team-col {
+      text-align: left;
+    }
+
+    .team-col-title {
+      font-size: 0.18in;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ccff00;
+      font-weight: 700;
+      margin-bottom: 0.12in;
+    }
+
+    .team-member-name {
+      font-size: 0.26in;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .team-member-detail {
+      font-size: 0.19in;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: TITLE SLIDE ==================== -->
+  <div class="slide title-slide">
+    <div style="margin-bottom: 0.2in;">
+      <span class="badge badge-neon" style="font-size: 0.2in; padding: 0.08in 0.22in;">B.Tech CSE Project Evaluation & Viva Voce</span>
+    </div>
+    <div class="title-logo">FIT<span>TRACK</span></div>
+    <div class="title-sub">Online Fitness Tracking System</div>
+    <div class="title-desc">Full-Stack Enterprise Java Web Application strictly fulfilling Academic Marking Rubrics</div>
+
+    <div class="team-box">
+      <div class="team-col">
+        <div class="team-col-title">Group Leader</div>
+        <div class="team-member-name">Ansh Kataria</div>
+        <div class="team-member-detail">Roll No: 25SCSE1180706</div>
+        <div class="team-member-detail">Computer Science and Engineering</div>
+      </div>
+      <div style="width: 1px; background: rgba(255, 255, 255, 0.1);"></div>
+      <div class="team-col">
+        <div class="team-col-title">Group Members</div>
+        <div class="team-member-name" style="font-size: 0.22in; margin-bottom: 0.04in;">1. Parv Saxena &nbsp;<span style="color: #64748b; font-weight: normal;">— Computer Science & Engineering</span></div>
+        <div class="team-member-name" style="font-size: 0.22in; margin-bottom: 0.04in;">2. Anand Soni &nbsp;&nbsp;&nbsp;<span style="color: #64748b; font-weight: normal;">— Computer Science & Engineering</span></div>
+        <div class="team-member-name" style="font-size: 0.22in;">3. Aniket Raj &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #64748b; font-weight: normal;">— Computer Science & Engineering</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 2: PROJECT OVERVIEW ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Executive Summary</div>
+        <div class="slide-title">Project Overview & Objectives</div>
+      </div>
+      <div class="slide-num">02</div>
+    </div>
+    <div class="slide-content">
+      <div class="card accent-border">
+        <div class="card-title">💡 What is FitTrack?</div>
+        <p style="font-size: 0.22in; color: #94a3b8; margin-bottom: 0.2in;">
+          FitTrack is an enterprise-grade full-stack Java web application designed to centralize athletic workouts, multi-metric fitness goals, community challenges, scientific health guides, and comprehensive biometric analytics.
+        </p>
+        <ul class="feature-list">
+          <li><strong>Role-Based Access Control (RBAC)</strong>: End-user self-service vs. privileged administrator governance.</li>
+          <li><strong>Multi-Metric Goal Tracking</strong>: Dynamic calorie burn, bodyweight progression, and distance pacing milestones.</li>
+          <li><strong>Gamified Community Challenges</strong>: Real-time leaderboards, tiered difficulty badges, and participant progress % tracking.</li>
+          <li><strong>Editorial Knowledge Center</strong>: Moderated peer-reviewed submission queue for scientific fitness articles.</li>
+        </ul>
+      </div>
+      <div class="card blue-border">
+        <div class="card-title">🎯 Core Technical Objectives</div>
+        <ul class="feature-list">
+          <li><strong>Core Java & OOP Rigor</strong>: Polymorphism, abstraction, custom exceptions, bounded generics, and Stream API.</li>
+          <li><strong>Enterprise Web Integration</strong>: Spring Boot 3 MVC paired with pure low-level Jakarta Servlets, Filters, and Listeners.</li>
+          <li><strong>Dual Persistence Architecture</strong>: High-throughput pure JDBC batching + relational Spring Data JPA / Hibernate ORM.</li>
+          <li><strong>Multi-Threaded Concurrency</strong>: Background asynchronous analytics with custom ThreadPoolTaskExecutor and thread-safety locks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 3: SYSTEM CAPABILITIES ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Functional Modules</div>
+        <div class="slide-title">System Features & Role Segregation</div>
+      </div>
+      <div class="slide-num">03</div>
+    </div>
+    <div class="slide-content">
+      <div class="card">
+        <div class="card-title">🏃 End-User Capabilities</div>
+        <ul class="feature-list">
+          <li><strong>Secure Login & Registration</strong>: BCrypt hashed authentication with automatic role redirection.</li>
+          <li><strong>Profile & Dynamic BMI</strong>: Automated Body Mass Index classification and biometric tracking.</li>
+          <li><strong>Workout Logging & Analytics</strong>: Real-time calorie calculation, intensity tagging, and exercise breakdowns.</li>
+          <li><strong>Fitness Goal Management</strong>: Target dates, interactive progress completion percentages, milestone tracking.</li>
+          <li><strong>Community Challenges</strong>: Join active events, log daily progress, and climb real-time participant leaderboards.</li>
+          <li><strong>Article Submissions</strong>: Publish guides to the editorial review queue.</li>
+        </ul>
+      </div>
+      <div class="card accent-border">
+        <div class="card-title">🛡️ Administrator Capabilities</div>
+        <ul class="feature-list">
+          <li><strong>User Management Directory</strong>: View all member accounts, toggle active/suspended status, promote/demote roles.</li>
+          <li><strong>Challenge Creation & Control</strong>: Create new community events, set target metrics, awards, and date windows.</li>
+          <li><strong>Participant Progress Monitoring</strong>: Inspect completion % across all enrolled users.</li>
+          <li><strong>Content Moderation Queue</strong>: Review submitted articles, approve for publication, or reject with custom feedback.</li>
+          <li><strong>System Audit Trail</strong>: Comprehensive access logs tracking logins, workout logs, challenge entries, IP addresses, and timestamps.</li>
+          <li><strong>Global Configuration</strong>: System title, broadcast MOTD announcement, and registration locks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 4: TECHNOLOGY STACK ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Engineering Foundation</div>
+        <div class="slide-title">Complete Technology Stack</div>
+      </div>
+      <div class="slide-num">04</div>
+    </div>
+    <div class="slide-content">
+      <div class="card">
+        <div class="card-title">🖥️ Backend Core</div>
+        <ul class="feature-list">
+          <li><strong>Java 17 / 21 LTS</strong>: Core language runtime</li>
+          <li><strong>Spring Boot 3.3.4</strong>: Enterprise backend framework</li>
+          <li><strong>Spring Security 6</strong>: BCrypt hashing, CSRF & RBAC</li>
+          <li><strong>Jakarta Servlet 6.0</strong>: Low-level HttpServlets & Filters</li>
+          <li><strong>Spring Task Execution</strong>: Thread pool multithreading</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🎨 Frontend & UI</div>
+        <ul class="feature-list">
+          <li><strong>Thymeleaf 3 Engine</strong>: Server-side UI rendering</li>
+          <li><strong>Modern Dark Neon CSS</strong>: Custom cyberpunk aesthetic</li>
+          <li><strong>Bootstrap 5 Grid</strong>: Fully responsive layout</li>
+          <li><strong>Chart.js</strong>: Interactive client-side charts</li>
+          <li><strong>Bootstrap Icons</strong>: Modern visual typography</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🗄️ Storage & Build</div>
+        <ul class="feature-list">
+          <li><strong>Pure JDBC API</strong>: PreparedStatement & ResultSet</li>
+          <li><strong>Spring Data JPA</strong>: Hibernate ORM repository tier</li>
+          <li><strong>H2 Database Engine</strong>: In-memory/disk with MySQL mode</li>
+          <li><strong>MySQL 8.0 Driver</strong>: External database connector</li>
+          <li><strong>Apache Maven 3.9.9</strong>: Build & lifecycle automation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 5: SYSTEM ARCHITECTURE ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Multi-Tier Pipeline</div>
+        <div class="slide-title">Enterprise System Architecture</div>
+      </div>
+      <div class="slide-num">05</div>
+    </div>
+    <div class="slide-content">
+      <div class="card" style="flex: 1.2;">
+        <div class="card-title">🏛️ Execution Flow Pipeline</div>
+        <div style="display: flex; flex-direction: column; gap: 0.12in; font-size: 0.19in;">
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #ccff00; border-radius: 6px;">
+            <strong>1. Client Presentation Tier</strong>: Responsive UI (HTML5, Dark Neon CSS, Bootstrap 5, Chart.js)
+          </div>
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #38bdf8; border-radius: 6px;">
+            <strong>2. Interceptor & Filter Tier</strong>: <code>AuditLoggingFilter</code> logs requests, timestamps & latency
+          </div>
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #c084fc; border-radius: 6px;">
+            <strong>3. Security Tier</strong>: Spring Security 6 authentication & Role-Based Access Control (RBAC)
+          </div>
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #f59e0b; border-radius: 6px;">
+            <strong>4. Web Controllers & Servlets</strong>: Spring <code>@Controller</code> + Pure <code>DirectMetricsServlet</code>
+          </div>
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #10b981; border-radius: 6px;">
+            <strong>5. Business Logic & Multithreading</strong>: <code>@Service</code> layer + <code>AsyncAnalyticsService</code>
+          </div>
+          <div style="background: #141b2d; padding: 0.12in 0.2in; border-left: 4px solid #ec4899; border-radius: 6px;">
+            <strong>6. Dual Data Persistence Tier</strong>: Spring Data JPA Repositories + <code>FitTrackJdbcDaoImpl</code> (Pure JDBC)
+          </div>
+        </div>
+      </div>
+      <div class="card" style="flex: 0.8;">
+        <div class="card-title">📦 Package Modularity</div>
+        <div class="code-box">
+com.fittrack<br>
+├── common/     (Generics & Processors)<br>
+├── concurrent/ (ThreadPool & Locks)<br>
+├── config/     (Seed Initializer)<br>
+├── controller/ (8 Web Controllers)<br>
+├── entity/     (8 Relational Entities)<br>
+├── exception/  (Custom Exceptions)<br>
+├── jdbc/       (Pure JDBC DAO & Factory)<br>
+├── repository/ (8 JPA Repositories)<br>
+├── security/   (Spring Security 6)<br>
+├── service/    (Business Services)<br>
+└── servlet/    (HttpServlet & Filter)
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 6: DATABASE DESIGN ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Relational Schema & DDL</div>
+        <div class="slide-title">Database Design (Slide 7 Architecture)</div>
+      </div>
+      <div class="slide-num">06</div>
+    </div>
+    <div class="slide-content">
+      <div class="card">
+        <div class="card-title">🗄️ 8 Core Relational Entities</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Table Name</th>
+              <th>Primary Key</th>
+              <th>Foreign Keys</th>
+              <th>Key Attributes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>users</code></td>
+              <td><code>id</code> (PK)</td>
+              <td>—</td>
+              <td>username, email, password (BCrypt), role, weight, height, age</td>
+            </tr>
+            <tr>
+              <td><code>workouts</code></td>
+              <td><code>id</code> (PK)</td>
+              <td><code>user_id</code> &rarr; users(id)</td>
+              <td>workout_type, duration_minutes, calories_burned, workout_date</td>
+            </tr>
+            <tr>
+              <td><code>fitness_goals</code></td>
+              <td><code>id</code> (PK)</td>
+              <td><code>user_id</code> &rarr; users(id)</td>
+              <td>goal_type, target_value, current_value, target_date, status</td>
+            </tr>
+            <tr>
+              <td><code>challenges</code></td>
+              <td><code>id</code> (PK)</td>
+              <td>—</td>
+              <td>title, target_metric, badge_reward, start_date, end_date</td>
+            </tr>
+            <tr>
+              <td><code>challenge_participants</code></td>
+              <td><code>id</code> (PK)</td>
+              <td><code>user_id</code>, <code>challenge_id</code></td>
+              <td>progress_value, completion_percentage, completed flag</td>
+            </tr>
+            <tr>
+              <td><code>fitness_content</code></td>
+              <td><code>id</code> (PK)</td>
+              <td><code>author_id</code> &rarr; users(id)</td>
+              <td>category, title, body_content, status (PENDING/APPROVED)</td>
+            </tr>
+            <tr>
+              <td><code>system_settings</code></td>
+              <td><code>id</code> (PK)</td>
+              <td>—</td>
+              <td>setting_key (UNIQUE), setting_value, description</td>
+            </tr>
+            <tr>
+              <td><code>activity_logs</code></td>
+              <td><code>id</code> (PK)</td>
+              <td><code>user_id</code> &rarr; users(id)</td>
+              <td>action_type, description, ip_address, timestamp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 7: SERVLET & WEB INTEGRATION ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Marking Rubric: 10 Marks</div>
+        <div class="slide-title">Servlet Implementation & Web Integration</div>
+      </div>
+      <div class="slide-num">07</div>
+    </div>
+    <div class="slide-content">
+      <div class="card accent-border">
+        <div class="card-title">🌐 Pure HttpServlet (DirectMetricsServlet)</div>
+        <p style="font-size: 0.2in; color: #94a3b8; margin-bottom: 0.15in;">
+          Extends <code>jakarta.servlet.http.HttpServlet</code> and overrides <code>doGet()</code>. Bypasses Spring MVC to deliver direct, low-latency JSON telemetry:
+        </p>
+        <ul class="feature-list" style="margin-bottom: 0.2in;">
+          <li>Mapped to <code>/api/servlet/metrics</code> & <code>/api/servlet/db-test</code>.</li>
+          <li>Directly writes UTF-8 JSON response payload using <code>response.getWriter()</code>.</li>
+          <li>Outputs active sessions, JVM memory statistics, registered user count, and total workouts.</li>
+        </ul>
+        <div class="code-box">
+public class DirectMetricsServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) {
+        resp.setContentType("application/json;charset=UTF-8");
+        // Outputs pure JSON telemetry & pure JDBC queries
+    }
+}
+        </div>
+      </div>
+      <div class="card blue-border">
+        <div class="card-title">🛡️ Jakarta Filters & Listeners</div>
+        <div style="margin-bottom: 0.25in;">
+          <h4 style="color: #38bdf8; font-size: 0.22in; margin-bottom: 0.08in;">AuditLoggingFilter (jakarta.servlet.Filter)</h4>
+          <p style="font-size: 0.19in; color: #94a3b8;">
+            Intercepts 100% of incoming HTTP requests (<code>/*</code>). Calculates execution latency (ms), extracts client IP, and outputs structured audit logs.
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #c084fc; font-size: 0.22in; margin-bottom: 0.08in;">FitTrackSessionListener (HttpSessionListener)</h4>
+          <p style="font-size: 0.19in; color: #94a3b8;">
+            Hooks into servlet container lifecycle events (<code>sessionCreated</code> and <code>sessionDestroyed</code>) to maintain an accurate real-time active user count with <code>AtomicInteger</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 8: CODE QUALITY & TESTING ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Marking Rubric: 10 Marks</div>
+        <div class="slide-title">Code Quality & Automated Testing</div>
+      </div>
+      <div class="slide-num">08</div>
+    </div>
+    <div class="slide-content">
+      <div class="card" style="flex: 1.1;">
+        <div class="card-title">🧪 Comprehensive Automated Test Suite</div>
+        <p style="font-size: 0.2in; color: #94a3b8; margin-bottom: 0.15in;">
+          Executed via Maven Surefire plugin: <code>src/test/java/com/fittrack/RubricsEvaluationTests.java</code>
+        </p>
+        <table class="data-table" style="margin-bottom: 0.2in;">
+          <thead>
+            <tr>
+              <th>Test Category</th>
+              <th>Test Method</th>
+              <th>Evaluation Target</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OOP Polymorphism</td>
+              <td><code>testPolymorphismInMetricProcessors()</code></td>
+              <td>Calorie vs Distance metric calculations</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Custom Exceptions</td>
+              <td><code>testCustomExceptionHierarchy()</code></td>
+              <td>InvalidFitnessData & ResourceNotFound</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Encapsulation</td>
+              <td><code>testEncapsulation()</code></td>
+              <td>User & Workout domain constraints</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Generics Wrapper</td>
+              <td><code>testGenericApiResponse()</code></td>
+              <td><code>GenericApiResponse&lt;T&gt;</code> generic types</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Collections & Streams</td>
+              <td><code>testStreamApiAndCollections()</code></td>
+              <td>TreeSet, PriorityQueue, Collectors.groupingBy</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Multithreading & Locks</td>
+              <td><code>testConcurrentMetricSynchronization()</code></td>
+              <td>10 threads, 100 iterations, ReentrantLock</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>Servlets & Listeners</td>
+              <td><code>testFitTrackSessionListener()</code></td>
+              <td>HttpSessionListener active session counting</td>
+              <td><span class="badge badge-neon">PASSED</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="background: rgba(204, 255, 0, 0.1); border: 1px solid #ccff00; border-radius: 8px; padding: 0.12in 0.2in; font-size: 0.19in; color: #ccff00; font-weight: 700;">
+          ✔ Maven Build Verification: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 &rarr; BUILD SUCCESS
+        </div>
+      </div>
+      <div class="card" style="flex: 0.9;">
+        <div class="card-title">⭐ Code Quality Standards</div>
+        <ul class="feature-list">
+          <li><strong>Clean Architecture</strong>: Strict separation between Controller, Service, and Repository layers.</li>
+          <li><strong>Defensive Programming</strong>: Parameterized queries against SQL injection; BCrypt password salt rounds.</li>
+          <li><strong>Documentation Rigor</strong>: Comprehensive Javadoc across all rubric-critical classes.</li>
+          <li><strong>Zero Bloat</strong>: Clean Git repo with complete <code>.gitignore</code> excluding target binaries.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 9: TEAMWORK & COLLABORATION ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Marking Rubric: 5 Marks</div>
+        <div class="slide-title">Teamwork & Collaboration Breakdown</div>
+      </div>
+      <div class="slide-num">09</div>
+    </div>
+    <div class="slide-content">
+      <div class="card accent-border">
+        <div class="card-title">👑 Ansh Kataria (Group Leader)</div>
+        <div style="font-size: 0.18in; color: #ccff00; font-weight: 700; margin-bottom: 0.1in;">Roll No: 25SCSE1180706 — Computer Science and Engineering</div>
+        <ul class="feature-list">
+          <li>System Architecture & Project Setup</li>
+          <li>Spring Security 6 Configuration & RBAC</li>
+          <li>Pure JDBC Architecture (<code>FitTrackJdbcDaoImpl</code>)</li>
+          <li>Dashboard & Workout CRUD Controllers</li>
+          <li>JUnit 5 Rubrics Test Suite & Git Governance</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ Parv Saxena (Member)</div>
+        <div style="font-size: 0.18in; color: #38bdf8; font-weight: 700; margin-bottom: 0.1in;">Computer Science and Engineering</div>
+        <ul class="feature-list">
+          <li>Fitness Goal Tracking Engine & Validation</li>
+          <li>Relational Schema DDL & Hibernate Mappings</li>
+          <li>Custom Exception Hierarchy & Global Handler</li>
+          <li>Profile Management & Dynamic BMI Engine</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ Anand Soni (Member)</div>
+        <div style="font-size: 0.18in; color: #c084fc; font-weight: 700; margin-bottom: 0.1in;">Computer Science and Engineering</div>
+        <ul class="feature-list">
+          <li>Community Challenge Competition Module</li>
+          <li>Participant Leaderboards & Ranking Algorithms</li>
+          <li>Thymeleaf Templates & Responsive UI Design</li>
+          <li>Modern Dark Neon Theme & CSS Styling</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ Aniket Raj (Member)</div>
+        <div style="font-size: 0.18in; color: #f59e0b; font-weight: 700; margin-bottom: 0.1in;">Computer Science and Engineering</div>
+        <ul class="feature-list">
+          <li>Educational Content Submission & Review Queue</li>
+          <li>Multithreading & Concurrency Synchronization</li>
+          <li>DirectMetricsServlet & AuditLoggingFilter</li>
+          <li>System Audit Activity Logging Service</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 10: INNOVATION & EXTRA EFFORT ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Marking Rubric: 2 Marks</div>
+        <div class="slide-title">Innovation & Extra Effort Highlights</div>
+      </div>
+      <div class="slide-num">10</div>
+    </div>
+    <div class="slide-content">
+      <div class="card accent-border">
+        <div class="card-title">🚀 Dual Persistence Architecture</div>
+        <p style="font-size: 0.21in; color: #cbd5e1; margin-bottom: 0.15in;">
+          Rather than relying solely on Spring Data JPA, FitTrack features a co-existing <strong>Pure JDBC DAO Tier</strong> (<code>FitTrackJdbcDaoImpl</code>) with raw <code>PreparedStatement</code> batching, manual transactions (<code>commit()</code>/<code>rollback()</code>), and connection pooling.
+        </p>
+        <span class="badge badge-neon">Enterprise Architectural Dualism</span>
+      </div>
+      <div class="card blue-border">
+        <div class="card-title">⚡ Asynchronous Concurrency Engine</div>
+        <p style="font-size: 0.21in; color: #cbd5e1; margin-bottom: 0.15in;">
+          Configured a custom <code>ThreadPoolTaskExecutor</code> bean running parallel non-blocking computations via <code>CompletableFuture</code> and thread-safe locking with <code>ReentrantLock</code> and <code>AtomicLong</code>.
+        </p>
+        <span class="badge badge-blue">High-Throughput Parallelism</span>
+      </div>
+      <div class="card">
+        <div class="card-title">🖱️ 1-Click Evaluation Ecosystem</div>
+        <p style="font-size: 0.21in; color: #cbd5e1; margin-bottom: 0.15in;">
+          Engineered 1-Click autofill demo buttons on the login screen for instantaneous viva testing, combined with automated Windows execution scripts (<code>run.bat</code>, <code>Run-FitTrack.bat</code>, <code>push_to_github.bat</code>).
+        </p>
+        <span class="badge badge-purple">Zero-Friction Examiner Experience</span>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 11: DEMO ACCOUNTS & VIVA PREPARATION ==================== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Evaluation Quick Reference</div>
+        <div class="slide-title">Preloaded Demo Accounts & Live Endpoints</div>
+      </div>
+      <div class="slide-num">11</div>
+    </div>
+    <div class="slide-content">
+      <div class="card" style="flex: 1.1;">
+        <div class="card-title">🔑 Evaluation Credentials (1-Click Fill on Login)</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Username</th>
+              <th>Password</th>
+              <th>Full Name</th>
+              <th>Primary Capabilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">Admin</span></td>
+              <td><code>admin</code></td>
+              <td><code>admin123</code></td>
+              <td>FitTrack Administrator</td>
+              <td>User moderation, Challenge creation, Content approval, Audit logs</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-neon">Leader</span></td>
+              <td><code>ansh</code></td>
+              <td><code>password123</code></td>
+              <td>Ansh Kataria</td>
+              <td>Workouts, Multi-metric goals, Challenges, BMI analytics</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Member</span></td>
+              <td><code>parv</code></td>
+              <td><code>password123</code></td>
+              <td>Parv Saxena</td>
+              <td>Strength & powerlifting logs, Goal milestones, Article submissions</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Member</span></td>
+              <td><code>anand</code></td>
+              <td><code>password123</code></td>
+              <td>Anand Soni</td>
+              <td>Calisthenics workouts, Challenge progress, Leaderboard ranking</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Member</span></td>
+              <td><code>aniket</code></td>
+              <td><code>password123</code></td>
+              <td>Aniket Raj</td>
+              <td>Track intervals, Half-marathon endurance, Cycling Centurion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="flex: 0.9;">
+        <div class="card-title">🌐 Key Evaluation Endpoints</div>
+        <ul class="feature-list">
+          <li><code>http://localhost:8080/</code> &rarr; Landing Home Page</li>
+          <li><code>http://localhost:8080/login</code> &rarr; 1-Click Multi-User Sign-in</li>
+          <li><code>http://localhost:8080/dashboard</code> &rarr; User Analytics Dashboard</li>
+          <li><code>http://localhost:8080/admin/dashboard</code> &rarr; Administrative Center</li>
+          <li><code>http://localhost:8080/api/servlet/metrics</code> &rarr; <strong>Pure HttpServlet Live JSON</strong></li>
+          <li><code>http://localhost:8080/api/servlet/db-test</code> &rarr; <strong>Pure JDBC PreparedStatement Test</strong></li>
+          <li><code>http://localhost:8080/h2-console</code> &rarr; Relational Database Web Console</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>FitTrack: Online Fitness Tracking System</span>
+      <span>Leader: <span class="brand-accent">Ansh Kataria</span> | Members: Parv Saxena, Anand Soni, Aniket Raj</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 12: CONCLUSION & FUTURE SCOPE ==================== -->
+  <div class="slide title-slide">
+    <div style="margin-bottom: 0.2in;">
+      <span class="badge badge-neon" style="font-size: 0.2in; padding: 0.08in 0.22in;">Viva Defense Conclusion</span>
+    </div>
+    <div class="title-logo" style="font-size: 0.85in;">Thank You!</div>
+    <div class="title-sub" style="font-size: 0.3in; margin-bottom: 0.3in;">Questions & Answers Session</div>
+    <div style="max-width: 10in; background: rgba(18, 24, 38, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 0.3in 0.5in; text-align: left; margin-bottom: 0.3in;">
+      <h4 style="color: #ccff00; font-size: 0.24in; margin-bottom: 0.12in;">🎯 Project Achievements Summary</h4>
+      <p style="font-size: 0.2in; color: #cbd5e1; line-height: 1.6;">
+        FitTrack successfully delivers a complete, secure, full-stack fitness management system adhering rigorously to Computer Science curriculum rubrics. It showcases mastery across Core Java OOP, Generics, Stream API, pure JDBC, multi-threaded concurrency, Jakarta Servlets, Spring Security 6 RBAC, and responsive Thymeleaf frontend engineering.
+      </p>
+    </div>
+    <div style="font-size: 0.2in; color: #64748b;">
+      FitTrack: Online Fitness Tracking System · Developed by <span class="brand-accent">Ansh Kataria</span>, Parv Saxena, Anand Soni, Aniket Raj
+    </div>
+  </div>
+
+</body>
+</html>

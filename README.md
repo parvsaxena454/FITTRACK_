@@ -61,7 +61,7 @@ This project was built from the ground up to rigorously demonstrate all required
 | **2. Collections & Generics** | Generic Classes/Interfaces, Collections Framework, Modern Stream API | • Generic Classes: `GenericApiResponse<T>`, `MetricProcessor<T>`<br>• Collections: `List`, `Map`, `TreeSet` (sorted leaderboards), `PriorityQueue` (challenge urgency), `ConcurrentHashMap` (in-memory thread-safe metrics)<br>• Streams: Stream filtering, grouping, mapping, reduction, and collector summaries across workout analytics |
 | **3. Multithreading & Synchronization** | `@Async`, `CompletableFuture`, Custom Thread Pool, Synchronized Blocks, Locks & Atomic Primitives | • Thread Pool: `AsyncConfig` configuring dedicated `ThreadPoolTaskExecutor`<br>• Asynchronous Tasks: `AsyncAnalyticsService` running parallel non-blocking computations<br>• Thread-Safety: `SystemMetricsSynchronizer` featuring `synchronized` blocks, `ReentrantLock`, and `AtomicLong` counters |
 | **4. Database Operations & Pure JDBC** | Pure JDBC Driver, `PreparedStatement`, `ResultSet`, Transactions, Connection Pooling | • Pure JDBC Interface: `FitTrackJdbcOperations`<br>• Pure DAO Implementation: `FitTrackJdbcDaoImpl` bypassing ORM for high-throughput batching, raw `ResultSet` extraction, and explicit transaction boundaries (`setAutoCommit(false)`, `commit()`, `rollback()`)<br>• JDBC Connection Factory: `JdbcConnectionFactory` with Hikari connection pooling |
-| **5. Servlets & Web Integration** | Pure `HttpServlet`, `jakarta.servlet.Filter`, `HttpSessionListener`, Web Lifecycle | • Direct Servlet: `DirectMetricsServlet` (`/metrics/live`) rendering real-time JSON runtime analytics<br>• Servlet Filter: `AuditLoggingFilter` intercepting all incoming HTTP requests to compute response latency & log URI access<br>• Session Listener: `FitTrackSessionListener` tracking real-time active user HTTP sessions<br>• Registration: `ServletConfig` utilizing Spring Boot Servlet registration beans |
+| **5. Servlets & Web Integration** | Pure `HttpServlet`, `jakarta.servlet.Filter`, `HttpSessionListener`, Web Lifecycle | • Direct Servlet: `DirectMetricsServlet` (`/api/servlet/metrics` & `/api/servlet/db-test`) rendering real-time JSON runtime analytics<br>• Servlet Filter: `AuditLoggingFilter` intercepting all incoming HTTP requests to compute response latency & log URI access<br>• Session Listener: `FitTrackSessionListener` tracking real-time active user HTTP sessions<br>• Registration: `ServletConfig` utilizing Spring Boot Servlet registration beans |
 | **6. GitHub & Code Readiness** | Version control cleanliness, documentation, database script, packaging | • Comprehensive `.gitignore`<br>• Standalone relational DDL: `schema-mysql.sql`<br>• 1-Click push script: `push_to_github.bat`<br>• 1-Click runner: `run.bat` |
 
 ---
@@ -111,6 +111,8 @@ fittrack/
 ├── pom.xml                             # Maven project dependencies and build configuration
 ├── README.md                           # Master Project Documentation & Rubrics Matrix
 ├── PROJECT_SUBMISSION_GUIDE.md         # Academic Viva, Code Walkthrough & Defense Guide
+├── FitTrack_Project_Presentation.pdf   # 12-Slide Academic Presentation Deck (PDF)
+├── presentation.html                   # 12-Slide Interactive Presentation Deck (HTML)
 ├── run.bat                             # 1-Click Windows execution script
 ├── push_to_github.bat                  # 1-Click GitHub repository push automation
 ├── schema-mysql.sql                    # Standalone MySQL DDL table creation script
@@ -179,7 +181,7 @@ fittrack/
         │   │   ├── SystemSettingService.java
         │   │   └── ActivityLogService.java
         │   └── servlet/                            # [Rubric 5] Servlets, Filters & Listeners
-        │       ├── DirectMetricsServlet.java       # Pure HttpServlet (/metrics/live)
+        │       ├── DirectMetricsServlet.java       # Pure HttpServlet (/api/servlet/metrics)
         │       ├── AuditLoggingFilter.java         # Jakarta Filter for Request Auditing
         │       ├── FitTrackSessionListener.java    # HttpSessionListener for Session Counting
         │       └── ServletConfig.java              # Servlet Component Registration
@@ -196,7 +198,21 @@ fittrack/
 
 ---
 
-## 🌐 Live Live Endpoints for Academic Demonstration
+## 📑 Project Presentation & Teamwork Breakdown
+
+* **Presentation Deck (PDF):** [`FitTrack_Project_Presentation.pdf`](FitTrack_Project_Presentation.pdf) (12-slide widescreen deck aligned with academic rubrics)
+* **Interactive Presentation (HTML):** [`presentation.html`](presentation.html)
+
+| Team Member | Role | Assigned Modules & Ownership |
+|---|---|---|
+| **Ansh Kataria** | Group Leader | System Architecture, Spring Security 6 RBAC, Pure JDBC DAO (`FitTrackJdbcDaoImpl`), Dashboard & Workout CRUD, Automated JUnit 5 Suite |
+| **Parv Saxena** | Group Member | Fitness Goal Tracking Engine, Relational Schema DDL & Hibernate Mappings, Custom Exception Hierarchy, Profile & BMI Engine |
+| **Anand Soni** | Group Member | Community Challenge Competition Module, Participant Leaderboards & Ranking Algorithms, Responsive Dark Neon UI Templates |
+| **Aniket Raj** | Group Member | Educational Content Submission & Editorial Review Queue, Multithreading & Synchronization, `DirectMetricsServlet`, `AuditLoggingFilter`, Audit Logging |
+
+---
+
+## 🌐 Live Endpoints for Academic Demonstration
 
 When testing or demonstrating to your professor/evaluator:
 
@@ -228,4 +244,3 @@ We have provided a fully automated script: **`push_to_github.bat`**.
 
 ## 📜 Academic Declaration & Acknowledgements
 This project was developed by **Ansh Kataria** (Group Leader), **Parv Saxena**, **Anand Soni**, and **Aniket Raj** as a comprehensive submission for the Java Full-Stack & Object-Oriented Software Engineering Evaluation. All rights reserved.
-"# FITTRACK_" 
